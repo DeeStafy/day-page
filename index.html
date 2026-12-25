@@ -1,0 +1,7 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Page</title><body style="font-family:sans-serif;padding:24px"><p id="m">กำลังโหลด…</p><script>
+(async()=>{try{const h=location.hash.slice(1);if(!h)throw 0;const b=Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));
+const d=new Uint8Array(await(await fetch('data.bin?'+Date.now(),{cache:'no-store'})).arrayBuffer());
+const k=await crypto.subtle.importKey('raw',b,'AES-GCM',false,['decrypt']);
+const t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12)));
+document.open();document.write(t);document.close();}catch(e){document.getElementById('m').textContent='เปิดไม่ได้: ลิงก์ไม่ครบ';}})()
+</script></body></html>
